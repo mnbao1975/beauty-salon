@@ -2,12 +2,18 @@
   "mcpServers": {
     "ollama": {
       "command": "/Users/baonguyenminh/ai-journey/beauty-salon/.venv/bin/python",
-      "args": ["/Users/baonguyenminh/ai-journey/beauty-salon/ollama_mcp_server.py"],
+      "args": [
+        "/Users/baonguyenminh/ai-journey/beauty-salon/ollama_mcp_server.py"
+      ],
       "env": {
         "OLLAMA_HOST": "http://localhost:11434"
       },
       "disabled": false,
-      "autoApprove": ["ollama_list_models", "ollama_chat"]
+      "autoApprove": [
+        "ollama_list_models",
+        "ollama_chat",
+        "ollama_code"
+      ]
     }
   }
 }
