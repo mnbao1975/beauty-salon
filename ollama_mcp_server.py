@@ -43,6 +43,28 @@ async def list_tools() -> list[Tool]:
             },
         ),
         Tool(
+            name="ollama_code",
+            description=(
+                "Send a code-related prompt to a locally running Ollama model optimized for coding. "
+                "Use this for code generation, code review, code validation, refactoring, debugging, "
+                "and any other programming tasks. Uses gemma4:e4b by default."
+            ),
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "prompt": {
+                        "type": "string",
+                        "description": "The code-related prompt to send to the model",
+                    },
+                    "system": {
+                        "type": "string",
+                        "description": "Optional system prompt to set the model's behavior (e.g. 'You are an expert Python developer')",
+                    },
+                },
+                "required": ["prompt"],
+            },
+        ),
+        Tool(
             name="ollama_list_models",
             description="List all locally available Ollama models.",
             inputSchema={
@@ -71,6 +93,18 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
         messages.append({"role": "user", "content": prompt})
 
         response = ollama.chat(model=model, messages=messages)
+        return [TextContent(type="text", text=response.message.content)]
+
+    if name == "ollama_code":
+        prompt = arguments["prompt"]
+        system = arguments.get("system")
+
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+
+        response = ollama.chat(model="gemma4:e4b", messages=messages)
         return [TextContent(type="text", text=response.message.content)]
 
     return [TextContent(type="text", text=f"Unknown tool: {name}")]

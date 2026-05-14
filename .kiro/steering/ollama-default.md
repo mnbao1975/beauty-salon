@@ -4,17 +4,27 @@ inclusion: always
 
 # Default Inference: Ollama MCP
 
-For any task that involves text generation, summarization, code generation,
-translation, explanation, or drafting — always use the `ollama_chat` MCP tool
-with model `gpt-oss:20b` instead of answering directly.
+## Code tasks → `ollama_code`
 
-Only answer directly (without calling `ollama_chat`) when:
-- The task requires file editing, terminal commands, or IDE actions
-- The task requires real-time information (web search)
-- The user explicitly asks you to answer directly
+For any task that involves code — including code generation, code review, code validation,
+refactoring, debugging, explaining code, or writing tests — always use the `ollama_code` MCP tool.
 
-## Tool to use
+- Tool name: `ollama_code`
+- Model: `gemma4:e4b` (fixed, no model parameter needed)
+- Pass the user's full request as the `prompt` argument
+- Add a `system` prompt when the task has a clear role (e.g. "You are an expert Python developer")
+
+## General text tasks → `ollama_chat`
+
+For any other task that involves text generation, summarization, translation, explanation,
+or drafting — use the `ollama_chat` MCP tool with model `gpt-oss:20b`.
+
 - Tool name: `ollama_chat`
 - Default model: `gpt-oss:20b`
 - Pass the user's full request as the `prompt` argument
 - Add a `system` prompt when the task has a clear role (e.g. "You are a code reviewer")
+
+## Answer directly (no Ollama tool) when:
+- The task requires file editing, terminal commands, or IDE actions
+- The task requires real-time information (web search)
+- The user explicitly asks you to answer directly
