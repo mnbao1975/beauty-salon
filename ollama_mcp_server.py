@@ -19,16 +19,16 @@ async def list_tools() -> list[Tool]:
             name="ollama_chat",
             description=(
                 "Send a prompt to a locally running Ollama model and get a response. "
-                "Use this to leverage local LLMs for tasks like summarization, code generation, "
-                "translation, or any text task."
+                "Use this to leverage local LLMs for tasks like summarization, reasoning, agentic workflows, multimodal understanding, "
+                "translation, or any text task except code-related tasks. Uses gemma4:e4b by default."
             ),
             inputSchema={
                 "type": "object",
                 "properties": {
                     "model": {
                         "type": "string",
-                        "description": "Ollama model name to use (e.g. 'gpt-oss:20b', 'llama3', 'mistral')",
-                        "default": "gpt-oss:20b",
+                        "description": "Ollama model name to use (e.g. 'gemma4:e4b', 'llama3', 'mistral')",
+                        "default": "gemma4:e4b",
                     },
                     "prompt": {
                         "type": "string",
@@ -47,7 +47,7 @@ async def list_tools() -> list[Tool]:
             description=(
                 "Send a code-related prompt to a locally running Ollama model optimized for coding. "
                 "Use this for code generation, code review, code validation, refactoring, debugging, "
-                "and any other programming tasks. Uses gemma4:e4b by default."
+                "and any other programming tasks. Uses qwen3.5:9b-nvfp4 by default."
             ),
             inputSchema={
                 "type": "object",
@@ -83,7 +83,7 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
         return [TextContent(type="text", text="\n".join(model_names) or "No models found.")]
 
     if name == "ollama_chat":
-        model = arguments.get("model", "gpt-oss:20b")
+        model = arguments.get("model", "gemma4:e4b")
         prompt = arguments["prompt"]
         system = arguments.get("system")
 
@@ -104,7 +104,7 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
             messages.append({"role": "system", "content": system})
         messages.append({"role": "user", "content": prompt})
 
-        response = ollama.chat(model="gemma4:e4b", messages=messages)
+        response = ollama.chat(model="qwen3.5:9b-nvfp4", messages=messages)
         return [TextContent(type="text", text=response.message.content)]
 
     return [TextContent(type="text", text=f"Unknown tool: {name}")]

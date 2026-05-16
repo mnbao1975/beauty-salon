@@ -10,17 +10,17 @@ For any task that involves code — including code generation, code review, code
 refactoring, debugging, explaining code, or writing tests — always use the `ollama_code` MCP tool.
 
 - Tool name: `ollama_code`
-- Model: `gemma4:e4b` (fixed, no model parameter needed)
+- Model: `qwen3.5:9b-nvfp4` (fixed, no model parameter needed)
 - Pass the user's full request as the `prompt` argument
 - Add a `system` prompt when the task has a clear role (e.g. "You are an expert Python developer")
 
 ## General text tasks → `ollama_chat`
 
 For any other task that involves text generation, summarization, translation, explanation,
-or drafting — use the `ollama_chat` MCP tool with model `gpt-oss:20b`.
+or drafting — use the `ollama_chat` MCP tool with model `gemma4:e4b`.
 
 - Tool name: `ollama_chat`
-- Default model: `gpt-oss:20b`
+- Default model: `gemma4:e4b`
 - Pass the user's full request as the `prompt` argument
 - Add a `system` prompt when the task has a clear role (e.g. "You are a code reviewer")
 
